@@ -1,4 +1,4 @@
-# 🛡️ FraudGuard AI
+ FraudGuard AI
 
 > An AI-powered transaction fraud detection system — upload a CSV or Excel file and get instant risk analysis powered by Groq's LLaMA 3.3 model.
 
@@ -10,27 +10,27 @@
 
 ---
 
-## 📸 Overview
+Overview
 
 FraudGuard AI analyses financial transactions and classifies each one into a risk category using a large language model. Results are stored in a local database so you can track history, view reports, and download CSVs.
 
 ---
 
-## ✨ Features
+ Features
 
 | Feature | Description |
 |---|---|
-| 📂 **File Upload** | Supports CSV and Excel (`.xlsx` / `.xls`) transaction files |
-| 🤖 **AI Risk Scoring** | Each transaction scored **Normal / Light / Medium / High** by LLaMA 3.3-70B via Groq |
-| ⚡ **Real-time Analysis** | Transactions analysed one-by-one with live progress updates |
-| 🗄️ **Session History** | All analyses persisted in a local SQLite database |
-| 📊 **Analytics Dashboard** | Approval rates, block rates, and top risk factors at a glance |
-| 📋 **Downloadable Reports** | Export per-session results as CSV |
-| 🎨 **Modern UI** | Clean, responsive frontend — no build step required |
+|  **File Upload** | Supports CSV and Excel (`.xlsx` / `.xls`) transaction files |
+|  **AI Risk Scoring** | Each transaction scored **Normal / Light / Medium / High** by LLaMA 3.3-70B via Groq |
+|  **Real-time Analysis** | Transactions analysed one-by-one with live progress updates |
+|  **Session History** | All analyses persisted in a local SQLite database |
+|  **Analytics Dashboard** | Approval rates, block rates, and top risk factors at a glance |
+|  **Downloadable Reports** | Export per-session results as CSV |
+|  **Modern UI** | Clean, responsive frontend — no build step required |
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 > [!IMPORTANT]
 > **This project requires a Groq API Key to function.** 
@@ -83,7 +83,7 @@ Open **http://localhost:5000** in your browser. ✅
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 fraudDec/
@@ -118,7 +118,7 @@ A sample file `test_transactions.csv` is included in the repo.
 
 ---
 
-## 🔄 How It Works
+## How It Works
 
 ```
 User uploads CSV/Excel
@@ -138,7 +138,7 @@ Session saved → viewable in Reports page
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -149,6 +149,5 @@ Session saved → viewable in Reports page
 
 ---
 
-## 📜 License
 
 MIT — free to use, fork, and modify.
