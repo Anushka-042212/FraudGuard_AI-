@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard AI - Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fa-solid fa-leaf"></i> FraudGuard AI</h1>
+    </header>
+
+    <nav class="top-nav">
+        <ul class="nav-menu">
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-chart-line"></i> Live Dashboard</a></li>
+            <li><a href="risk.html"><i class="fa-solid fa-shield-virus"></i> Risk Analytics</a></li>
+            <li><a href="reports.html" class="active"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="page-header" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 style="font-size: 1.8rem;">Generated Reports</h2>
+                <p style="color: var(--text-muted);">Downloadable analysis reports and session history.</p>
+            </div>
+            <button class="btn btn-primary" id="generate-report-btn"><i class="fa-solid fa-plus"></i> New Analysis</button>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Report Name</th>
+                            <th>Date Generated</th>
+                            <th>Status</th>
+                            <th>Risk Breakdown</th>
+                            <th>Format</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reports-body">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fa-solid fa-folder-open"></i><br>
+                                No reports generated yet. Run an analysis in the Live Dashboard to generate your first report.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detail Modal Overlay -->
+    <div id="detail-modal-overlay" class="modal-hidden">
+        <div class="modal-card" style="width: 900px; max-width: 95vw; max-height: 85vh; overflow-y: auto; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.4rem; color: var(--primary-green-dark);">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Session Details
+                </h2>
+                <button onclick="closeDetailModal()" class="btn" 
+                        style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 8px 14px; font-size: 0.9rem;">
+                    <i class="fa-solid fa-xmark"></i> Close
+                </button>
+            </div>
+            <div id="detail-modal-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+</html>

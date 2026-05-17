@@ -1,0 +1,17 @@
+# Environments
+venv/
+test_env/
+env/
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+
+# IDEs
+.vscode/
+.idea/
+
+# Database
+fraudguard.db

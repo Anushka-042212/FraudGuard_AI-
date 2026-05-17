@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard AI - Pastel Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fa-solid fa-leaf"></i> FraudGuard AI</h1>
+    </header>
+
+    <nav class="top-nav">
+        <ul class="nav-menu">
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="index.html" class="active"><i class="fa-solid fa-chart-line"></i> Live Dashboard</a></li>
+            <li><a href="risk.html"><i class="fa-solid fa-shield-virus"></i> Risk Analytics</a></li>
+            <li><a href="reports.html"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Main Content Area -->
+        <main class="main-column">
+            <!-- Upload Section -->
+            <section class="card upload-section">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Database (CSV)</h2>
+                <div class="upload-area" id="upload-area">
+                    <i class="fa-solid fa-file-csv upload-icon"></i>
+                    <p>Drag and drop your transactions file here, or click to browse</p>
+                    <button class="btn btn-primary">Select File</button>
+                    <input type="file" id="file-input" hidden accept=".csv,.xlsx,.xls">
+                </div>
+
+
+                <div class="upload-actions">
+                    <button class="btn btn-success" id="run-btn"><i class="fa-solid fa-play"></i> Run Analysis</button>
+                </div>
+            </section>
+
+            <!-- Running Transactions -->
+            <section class="card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-spinner fa-spin-pulse"></i> Running Transactions</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Txn ID</th>
+                                <th>Amount</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="running-body">
+                            <!-- Empty, waiting for data -->
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <i class="fa-solid fa-hourglass-empty"></i><br>
+                                    No active analysis running. Upload a file and start the run to begin.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Side: Alerts -->
+        <aside class="side-column">
+            <section class="card alerts-card">
+                <div class="card-header alert-header">
+                    <h2><i class="fa-solid fa-bell"></i> Flagged / Alerts</h2>
+                    <span class="badge badge-pink">0</span>
+                </div>
+                <div class="alerts-list" id="alerts-list">
+                    <div class="empty-state">
+                        <i class="fa-regular fa-face-smile"></i><br>
+                        No alerts yet. All systems clear.
+                    </div>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Bottom Section: Admin / High Risk -->
+    <div class="bottom-layout">
+        <section class="card paused-section">
+            <div class="card-header danger-header">
+                <h2><i class="fa-solid fa-hand"></i> Admin Console: Rejected Transactions (High Risk)</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table danger-table">
+                    <thead>
+                        <tr>
+                            <th>Txn ID</th>
+                            <th>Amount</th>
+                            <th>Risk Factors</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paused-body">
+                        <tr>
+                            <td colspan="4" class="empty-state" style="color: var(--primary-pink-dark);">
+                                <i class="fa-solid fa-shield-halved"></i><br>
+                                No transactions are currently paused or blocked.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- UI Elements for Fraud Interaction -->
+    <!-- Light Fraud Toast -->
+    <div id="light-fraud-toast" class="toast-hidden">
+        <div class="toast-content">
+            <i class="fa-solid fa-triangle-exclamation icon-warning"></i>
+            <div>
+                <h4>Light Fraud Warning</h4>
+                <p id="light-fraud-reason">Suspicious activity detected.</p>
+            </div>
+        </div>
+        <div class="toast-actions">
+            <button id="light-allow-btn" class="btn btn-success">Allow</button>
+            <button id="light-reject-btn" class="btn btn-danger">Reject</button>
+        </div>
+    </div>
+
+    <!-- Medium Fraud Modal Overlay -->
+    <div id="medium-fraud-overlay" class="modal-hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <i class="fa-solid fa-radiation icon-danger"></i>
+                <h2>Medium Fraud Warning</h2>
+            </div>
+            <div class="modal-body">
+                <p>Transaction <strong id="medium-fraud-id"></strong> requires immediate review!</p>
+                <p id="medium-fraud-reason" class="reason-text"></p>
+                <p>Please authorize or block this transaction before continuing.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="medium-allow-btn" class="btn btn-success btn-lg">Authorize</button>
+                <button id="medium-reject-btn" class="btn btn-danger btn-lg">Block</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

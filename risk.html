@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard AI - Risk Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fa-solid fa-leaf"></i> FraudGuard AI</h1>
+    </header>
+
+    <nav class="top-nav">
+        <ul class="nav-menu">
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-chart-line"></i> Live Dashboard</a></li>
+            <li><a href="risk.html" class="active"><i class="fa-solid fa-shield-virus"></i> Risk Analytics</a></li>
+            <li><a href="reports.html"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="page-header" style="margin-bottom: 24px;">
+            <h2 style="font-size: 1.8rem;">Risk Analytics & Trends</h2>
+            <p style="color: var(--text-muted);">Historical data analysis and system performance metrics.</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-overview" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px;">
+            <div class="card stat-card" style="padding: 24px; display: flex; align-items: center; gap: 16px;">
+                <div style="background-color: var(--green-light); color: var(--primary-green-dark); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Approval Rate</h4>
+                    <span id="stat-approval-rate" style="font-size: 1.5rem; font-weight: 700;">--%</span>
+                </div>
+            </div>
+            
+            <div class="card stat-card" style="padding: 24px; display: flex; align-items: center; gap: 16px;">
+                <div style="background-color: var(--pink-light); color: var(--primary-pink-dark); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Block Rate</h4>
+                    <span id="stat-block-rate" style="font-size: 1.5rem; font-weight: 700;">--%</span>
+                </div>
+            </div>
+
+            <div class="card stat-card" style="padding: 24px; display: flex; align-items: center; gap: 16px;">
+                <div style="background-color: #fff8e1; color: #fbbf24; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Manual Reviews</h4>
+                    <span id="stat-manual-reviews" style="font-size: 1.5rem; font-weight: 700;">--</span>
+                </div>
+            </div>
+
+            <div class="card stat-card" style="padding: 24px; display: flex; align-items: center; gap: 16px;">
+                <div style="background-color: #f3f4f6; color: var(--text-muted); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Total Analyzed</h4>
+                    <span id="stat-total-analyzed" style="font-size: 1.5rem; font-weight: 700;">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts / Risk Factors Row -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-bottom: 32px;">
+            <!-- Recent Sessions (replaces empty chart placeholder) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Analysis Sessions</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>File</th>
+                                <th>Txns</th>
+                                <th>Risk Breakdown</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-sessions-body">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fa-solid fa-clock-rotate-left"></i><br>
+                                    No analysis sessions yet. Run your first analysis from the Live Dashboard.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Top Risk Factors -->
+            <div class="card alerts-card">
+                <div class="card-header alert-header">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i> Top Risk Factors</h2>
+                </div>
+                <div id="risk-factors-list">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                        <p>No risk factors identified yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="risk.js"></script>
+</body>
+</html>

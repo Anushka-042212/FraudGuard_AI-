@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard AI - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fa-solid fa-leaf"></i> FraudGuard AI</h1>
+    </header>
+
+    <nav class="top-nav">
+        <ul class="nav-menu">
+            <li><a href="home.html" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-chart-line"></i> Live Dashboard</a></li>
+            <li><a href="risk.html"><i class="fa-solid fa-shield-virus"></i> Risk Analytics</a></li>
+            <li><a href="reports.html"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-wrapper">
+        <div class="hero-section card" style="text-align: center; padding: 60px 20px;">
+            <div class="hero-icon" style="font-size: 5rem; color: var(--primary-green-dark); margin-bottom: 24px;">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 style="font-size: 2.5rem; color: var(--text-main); margin-bottom: 16px;">Welcome to FraudGuard AI</h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px auto; line-height: 1.6;">
+                The next generation of real-time transaction monitoring. Powered by advanced AI agents, FraudGuard analyzes every transaction instantly to protect your business from sophisticated threats while ensuring a seamless experience for your genuine customers.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center;">
+                <a href="index.html" class="btn btn-success" style="width: auto; padding: 12px 32px;"><i class="fa-solid fa-play"></i> Start Analysis</a>
+                <a href="risk.html" class="btn btn-primary" style="padding: 12px 32px;">View Analytics</a>
+            </div>
+        </div>
+
+        <div class="features-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px;">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--primary-pink-dark); margin-bottom: 16px;">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3>Real-Time Detection</h3>
+                <p style="color: var(--text-muted); margin-top: 12px;">Instantly score transactions as they happen. Block high-risk activity before the transaction settles.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--primary-green-dark); margin-bottom: 16px;">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3>Multi-Agent AI</h3>
+                <p style="color: var(--text-muted); margin-top: 12px;">Utilizing specialized AI agents to analyze location, velocity, and historical patterns simultaneously.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 3rem; color: #fbbf24; margin-bottom: 16px;">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3>Actionable Insights</h3>
+                <p style="color: var(--text-muted); margin-top: 12px;">Clear, descriptive reasons for every flag. Stop guessing why a transaction was blocked.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
